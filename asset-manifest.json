@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.3eaccbbb.css",
-    "main.js": "/static/js/main.95173c5f.js",
+    "main.js": "/static/js/main.af1b98f7.js",
     "static/js/750.79037fb6.chunk.js": "/static/js/750.79037fb6.chunk.js",
     "static/js/662.d65fe897.chunk.js": "/static/js/662.d65fe897.chunk.js",
     "static/js/483.b747a3de.chunk.js": "/static/js/483.b747a3de.chunk.js",
@@ -99,7 +99,7 @@
     "static/media/KaTeX_Size3-Regular.woff2": "/static/media/KaTeX_Size3-Regular.e1951519f6f0596f7356.woff2",
     "index.html": "/index.html",
     "main.3eaccbbb.css.map": "/static/css/main.3eaccbbb.css.map",
-    "main.95173c5f.js.map": "/static/js/main.95173c5f.js.map",
+    "main.af1b98f7.js.map": "/static/js/main.af1b98f7.js.map",
     "750.79037fb6.chunk.js.map": "/static/js/750.79037fb6.chunk.js.map",
     "662.d65fe897.chunk.js.map": "/static/js/662.d65fe897.chunk.js.map",
     "483.b747a3de.chunk.js.map": "/static/js/483.b747a3de.chunk.js.map",
@@ -140,6 +140,6 @@
     "static/js/refractor-vendor.82cd9f0b.js",
     "static/js/react-vendor.7c816ac5.js",
     "static/css/main.3eaccbbb.css",
-    "static/js/main.95173c5f.js"
+    "static/js/main.af1b98f7.js"
   ]
 }
