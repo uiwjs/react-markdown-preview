@@ -17,8 +17,9 @@ export function useCopied(container: React.RefObject<HTMLDivElement>) {
   const handle = (event: Event) => {
     const target = getParentElement(event.target);
     if (!target) return;
-    target.classList.add('active');
-    copyTextToClipboard(target.dataset.code as string, function () {
+    copyTextToClipboard(target.dataset.code as string, (isCopy) => {
+      if (!isCopy) return;
+      target.classList.add('active');
       setTimeout(() => {
         target.classList.remove('active');
       }, 2000);

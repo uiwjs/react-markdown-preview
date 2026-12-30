@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import TestRenderer from 'react-test-renderer';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import MarkdownPreview, { MarkdownPreviewRef } from '../core/src';
 import CommonMarkdownPreview from '../core/src/common';
 
@@ -61,6 +61,15 @@ it('MarkdownPreview Ref', async () => {
     );
   }
   render(<Demo />);
+});
+
+it.each([true, false])('MarkdownPreview copy button when copying returns %s', (copied) => {
+  document.execCommand = jest.fn(() => copied);
+  const { container } = render(<MarkdownPreview source={'```js\nconst a = 1;\n```'} />);
+  const button = container.querySelector('.copied') as HTMLDivElement;
+  fireEvent.click(button);
+  expect(document.execCommand).toHaveBeenCalledWith('copy');
+  expect(button.classList.contains('active')).toEqual(copied);
 });
 
 it('Common MarkdownPreview entrypoint', async () => {
