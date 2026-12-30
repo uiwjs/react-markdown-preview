@@ -30,6 +30,20 @@ it('Test case prefixCls props', async () => {
   }
 });
 
+it('MarkdownPreview className and style of wrapperElement', () => {
+  const { container } = render(
+    <MarkdownPreview
+      className="own"
+      style={{ color: 'red' }}
+      wrapperElement={{ className: 'wrapper', style: { color: 'blue', padding: 8 } }}
+    />,
+  );
+  const wrapper = container.firstChild as HTMLDivElement;
+  expect(wrapper.className).toEqual('wmde-markdown wmde-markdown-color wrapper own');
+  expect(wrapper.style.color).toEqual('red');
+  expect(wrapper.style.padding).toEqual('8px');
+});
+
 it('MarkdownPreview anchor', async () => {
   const source = `### MarkdownPreview`;
   render(<MarkdownPreview source={source} />);

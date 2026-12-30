@@ -32,7 +32,6 @@ export default React.forwardRef<MarkdownPreviewRef, MarkdownPreviewProps>((props
   } = props;
   const mdp = React.useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => ({ ...props, mdp }), [mdp, props]);
-  const cls = `${prefixCls || ''} ${className || ''}`;
   useCopied(mdp);
   const rehypePlugins: PluggableList = [...(other.rehypePlugins || [])];
   const customProps: MarkdownPreviewProps = {
@@ -47,9 +46,17 @@ export default React.forwardRef<MarkdownPreviewRef, MarkdownPreviewProps>((props
     rehypePlugins.push(raw);
   }
   const remarkPlugins = [remarkAlert, ...(other.remarkPlugins || []), gfm];
-  const wrapperProps = { ...warpperElement, ...wrapperElement };
+  const { className: wrapperCls, style: wrapperStyle, ...wrapperProps } = { ...warpperElement, ...wrapperElement };
+  const cls = `${prefixCls || ''} ${[wrapperCls, className].filter(Boolean).join(' ')}`;
   return (
-    <div ref={mdp} onScroll={onScroll} onMouseOver={onMouseOver} {...wrapperProps} className={cls} style={style}>
+    <div
+      ref={mdp}
+      onScroll={onScroll}
+      onMouseOver={onMouseOver}
+      {...wrapperProps}
+      className={cls}
+      style={wrapperStyle ? { ...wrapperStyle, ...style } : style}
+    >
       <ReactMarkdown
         {...customProps}
         {...other}
